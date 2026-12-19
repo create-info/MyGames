@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Life Odds / 人生概率 — 你不能选择出生在哪里</title>
+<meta name="description" content="按真实人口数据随机投胎的人生模拟游戏。五个人同时出生，五种命运。每个选择只改变概率，不保证结果。" />
+<style>
+  :root{--paper:#f5efe2;--ink:#1d2b36;--muted:#6b7c85;--accent:#e2643a;--line:#d9cdb8;--surface:#fffaf0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1.2rem}
+  header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+  .logo{font-weight:800;letter-spacing:-.02em}.logo span{color:var(--accent)}
+  .lang{font-size:.85rem;color:var(--muted)}
+  .hero{padding:5rem 0 3.5rem;text-align:center}
+  .eyebrow{font-size:.74rem;letter-spacing:.2em;color:var(--accent);font-weight:800;text-transform:uppercase}
+  h1{font-size:clamp(2.8rem,8vw,6rem);line-height:1;letter-spacing:-.04em;margin:.8rem 0 1rem}
+  .hero p{font-size:clamp(1rem,2.4vw,1.35rem);color:var(--muted);max-width:44ch;margin:0 auto 2rem}
+  .ctas{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+  .btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:.85rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:700;display:inline-block}
+  .btn:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.2rem 0;display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+  .ticker div{text-align:center}.ticker b{display:block;font-size:1.5rem}.ticker small{color:var(--muted);font-size:.72rem}
+  section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em;margin:0 0 1.6rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.3rem}
+  .card h3{margin:0 0 .5rem;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.9rem}
+  .card .num{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.1em}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end}
+  .bar{background:var(--line);height:26px;border-radius:6px;position:relative;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--muted)}
+  .bar.accent i{background:var(--accent)}
+  .bar span{position:absolute;right:.5rem;top:2px;font-size:.8rem;font-weight:700}
+  .signup{display:flex;gap:.6rem;flex-wrap:wrap;max-width:560px}
+  input{flex:1;min-width:220px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.8rem 1rem;color:var(--ink)}
+  #msg{font-size:.85rem;color:var(--good,#3f7d63);margin-top:.7rem}
+  footer{padding:2rem 0 4rem;color:var(--muted);font-size:.78rem}
+  .share{display:flex;gap:.6rem;margin-top:1.4rem}
+  .share a{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;text-decoration:none}
+  @media(max-width:600px){.hero{padding:3rem 0 2rem}.compare{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">LIFE <span>ODDS</span> / 人生概率</div>
+    <div class="lang">COMING SOON · STEAM</div>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">A data-driven life simulator</p>
+    <h1>你不能选择<br />出生在哪里</h1>
+    <p>但你可以看到这件事究竟决定了多少。按真实出生数据随机投胎，五个人同时出生，在同一套规则下活完一生。</p>
+    <div class="ctas">
+      <a class="btn" href="../game/">立即试玩网页版 →</a>
+      <a class="btn ghost" id="wishlistBtn" href="#" data-wishlist="" onclick="return false">Steam 愿望单（即将开放）</a>
+    </div>
+    <div class="share">
+      <a href="https://x.com/intent/tweet?text=%E4%BD%A0%E4%B8%8D%E8%83%BD%E9%80%89%E6%8B%A9%E5%87%BA%E7%94%9F%E5%9C%A8%E5%93%AA%E9%87%8C%EF%BC%8C%E4%BD%86%E4%BD%A0%E5%8F%AF%E4%BB%A5%E7%9C%8B%E5%88%B0%E8%BF%99%E4%BB%B6%E4%BA%8B%E7%A9%B6%E7%AB%9F%E5%86%B3%E5%AE%9A%E4%BA%86%E5%A4%9A%E5%B0%91%E3%80%82%20Life%20Odds" target="_blank" rel="noopener">分享到 X</a>
+      <a href="http://www.baidu.com/s?wd=Life%20Odds%20%E4%BA%BA%E7%94%9F%E6%A6%82%E7%8E%87" target="_blank" rel="noopener">搜一下</a>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div><b>17.5%</b><small>印度 · 出生份额</small></div>
+    <div><b>7.2%</b><small>中国 · 出生份额</small></div>
+    <div><b>80</b><small>个年龄点</small></div>
+    <div><b>100</b><small>张事件卡</small></div>
+    <div><b>5</b><small>条并行命运</small></div>
+  </div>
+
+  <section>
+    <h2>知识写在规则里，不是弹窗测验</h2>
+    <div class="grid">
+      <div class="card"><div class="num">01</div><h3>真实数据抽签</h3><p>国家权重来自 World Bank 的出生数与人口数据。预期寿命、基尼系数、人均 GDP 都是真实统计的简化样本。</p></div>
+      <div class="card"><div class="num">02</div><h3>选择只改变概率</h3><p>好好读书提高好工作的概率，但不保证。好决策也可能坏结局——游戏会解释为什么不矛盾。</p></div>
+      <div class="card"><div class="num">03</div><h3>延迟后果</h3><p>童年的营养不良不会消失，它会在 48 岁以慢性病的形式回来。二十多岁的社会支持，在七十多岁兑现。</p></div>
+      <div class="card"><div class="num">04</div><h3>复盘与图鉴</h3><p>人生结束后，游戏指出真正决定结局的三条机制，并附上数据。八个知识词条等你解锁。</p></div>
+      <div class="card"><div class="num">05</div><h3>政策实验室</h3><p>固定 1,000 个随机种子，只翻转一个制度变量，看结局分布怎么变。这是可以玩的思考实验。</p></div>
+      <div class="card"><div class="num">06</div><h3>可分享的报告</h3><p>一张印着你的种子、六维状态和决定机制的卡片。每一次分享，都是一场关于运气的讨论。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>制度会改变命运分布</h2>
+    <p style="color:var(--muted);margin-top:-1rem">以下是原型中 1,000 次对照模拟的结果（同一批种子，只切换制度变量）：</p>
+    <div class="compare">
+      <div>
+        <p><b>基线</b></p>
+        <div class="bar"><i style="width:69%"></i><span>69.6 岁</span></div>
+        <p style="color:var(--muted);font-size:.8rem">平均寿命</p>
+        <div class="bar"><i style="width:57%"></i><span>7.6 年</span></div>
+        <p style="color:var(--muted);font-size:.8rem">平均教育年限</p>
+      </div>
+      <div>
+        <p><b style="color:var(--accent)">全民医疗 + 义务教育 + 社会保障</b></p>
+        <div class="bar accent"><i style="width:75%"></i><span>74.5 岁</span></div>
+        <p style="color:var(--muted);font-size:.8rem">平均寿命</p>
+        <div class="bar accent"><i style="width:91%"></i><span>12.1 年</span></div>
+        <p style="color:var(--muted);font-size:.8rem">平均教育年限</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>抢先知道发售日期</h2>
+    <p style="color:var(--muted);margin-top:-1rem">留下邮箱（当前版本存在本地浏览器，接入后端后可用于发售通知）。</p>
+    <form class="signup" id="signupForm">
+      <input id="email" type="email" required placeholder="you@example.com" />
+      <button class="btn" type="submit">订阅</button>
+    </form>
+    <div id="msg"></div>
+  </section>
+
+  <footer>
+    <p>数据为公开统计的简化样本（World Bank / WHO / UNESCO / GBD），用于教学与娱乐，不构成对任何个人的预测，也不对国家做优劣排序。</p>
+    <p>Life Odds / 人生概率 · 独立开发 · 中文与英文双语</p>
+  </footer>
+</div>
+<script>
+  document.getElementById('signupForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    if (!email) return;
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem('lifeodds.subscribers') || '[]'); } catch {}
+    if (!list.includes(email)) list.push(email);
+    localStorage.setItem('lifeodds.subscribers', JSON.stringify(list));
+    document.getElementById('msg').textContent = '已记录：' + email + '（本地）。接入后端后将用于发售通知。';
+    document.getElementById('email').value = '';
+  });
+  // Steam 页面 URL 出炉后，把 data-wishlist 填入并设置 href
+  const wish = document.getElementById('wishlistBtn');
+  const url = wish.dataset.wishlist;
+  if (url) { wish.href = url; wish.onclick = null; }
+</script>
+</body>
+</html>

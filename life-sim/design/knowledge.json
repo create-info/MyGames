@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "fact",
+      "statement": "A person's birthplace is not chosen by them; countries receive births in proportion to their population and birth rate.",
+      "misconception": "People can choose to be born in a rich country.",
+      "source": "UN World Population Prospects 2024; World Bank World Development Indicators, population and birth rates. Prototype uses a 20-country sample scaled to 100.",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K2",
+      "kind": "fact",
+      "statement": "Life expectancy and infant mortality determine most of the risk of dying young; the risk rises non-linearly with age.",
+      "misconception": "Everyone has roughly the same chance of living to 80.",
+      "source": "WHO Life Tables 2023; Global Burden of Disease 2023. Prototype uses an exponential hazard calibrated to country life expectancy.",
+      "accuracy": "simplified",
+      "dependsOn": ["K1"]
+    },
+    {
+      "id": "K3",
+      "kind": "mechanism",
+      "statement": "Years of education depend on family resources and public schooling, and education raises income and health later in life.",
+      "misconception": "Education only affects the school years, not adult outcomes.",
+      "source": "World Bank EDSTATS 2023; UNESCO Global Education Monitoring Report 2023.",
+      "accuracy": "simplified",
+      "dependsOn": ["K1"]
+    },
+    {
+      "id": "K4",
+      "kind": "fact",
+      "statement": "Income is unequally distributed within every country; the Gini index measures that spread.",
+      "misconception": "Average income describes what a typical person earns.",
+      "source": "World Bank World Development Indicators, Gini index 2023 (0 = equal, 100 = maximally unequal).",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K5",
+      "kind": "mechanism",
+      "statement": "Healthcare access changes the outcome of the same illness; universal coverage reduces preventable death.",
+      "misconception": "An illness has the same outcome everywhere.",
+      "source": "WHO Universal Health Coverage Service Coverage Index 2023.",
+      "accuracy": "simplified",
+      "dependsOn": ["K2"]
+    },
+    {
+      "id": "K6",
+      "kind": "mechanism",
+      "statement": "Social insurance and public education change the distribution of outcomes even when individual choices stay the same.",
+      "misconception": "Only personal effort determines how a life turns out.",
+      "source": "World Bank Social Protection and Jobs; OECD Social Expenditure Database 2023. Prototype implements counterfactual policy switches.",
+      "accuracy": "simplified",
+      "dependsOn": ["K3", "K4"]
+    },
+    {
+      "id": "K7",
+      "kind": "reasoning",
+      "statement": "A decision changes a probability distribution, not a guaranteed result; a good decision can still end badly.",
+      "misconception": "If the outcome was bad, the decision must have been wrong.",
+      "source": "Decision theory; see Game-Anything design rule that rules, not narration, decide outcomes.",
+      "accuracy": "simplified",
+      "dependsOn": []
+    },
+    {
+      "id": "K8",
+      "kind": "reasoning",
+      "statement": "Survivorship bias: we observe only lives that reached a given age, so averages among survivors overstate typical outcomes.",
+      "misconception": "Famous successful people represent what usually happens.",
+      "source": "Kahneman, Thinking, Fast and Slow; GBD mortality data.",
+      "accuracy": "conceptual",
+      "dependsOn": ["K2"]
+    }
+  ]
+}

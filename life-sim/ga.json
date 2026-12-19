@@ -1,0 +1,52 @@
+{
+  "id": "life-odds",
+  "title": "Life Odds / 人生概率",
+  "tagline": "You cannot choose where you are born. Live the life the data gives you, then see how lucky you were.",
+  "domain": "Global development statistics, life expectancy, education returns, income inequality, healthcare access, probability and counterfactual reasoning",
+  "knowledgeGoal": "Explain which real-world mechanisms decided the outcome of a simulated life, and predict how changing one policy shifts the distribution of outcomes.",
+  "genre": "data-driven life simulator",
+  "minutes": 12,
+  "entry": "game/index.html",
+  "pipeline": 2,
+  "viewport": { "width": 1280, "height": 800 },
+  "version": "0.1.0",
+  "i18n": {
+    "locales": ["zh-CN", "en"],
+    "default": "zh-CN",
+    "dir": "game/i18n",
+    "viewports": { "phone": { "width": 390, "height": 844, "dpr": 3 } }
+  },
+  "onboarding": { "firstAction": "start-life" },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "age": { "type": "integer", "minimum": 0, "maximum": 110 },
+        "country": { "type": "string" },
+        "health": { "type": "number", "minimum": 0, "maximum": 100 },
+        "education": { "type": "number", "minimum": 0, "maximum": 25 },
+        "wealth": { "type": "number", "minimum": 0 },
+        "relations": { "type": "number", "minimum": 0, "maximum": 100 },
+        "mental": { "type": "number", "minimum": 0, "maximum": 100 },
+        "status": { "type": "number", "minimum": 0, "maximum": 100 },
+        "alive": { "type": "boolean" }
+      }
+    },
+    "actionSpace": { "type": "discrete", "size": 4 },
+    "reward": "wellbeing score at death: health, education, wealth, relations, mental and status combined",
+    "seeded": true,
+    "heldOutSplit": "seeds >= 900000"
+  },
+  "engine": "plain",
+  "look": {
+    "dimension": "2d",
+    "style": "editorial-data-poster",
+    "stylisation": "Warm paper background, ink-blue text, orange accent for the player's life and grey for the four parallel lives; charts and stat bars are part of the art.",
+    "palette": ["#f5efe2", "#1d2b36", "#e2643a", "#6b7c85", "#d9cdb8", "#f5efe2"]
+  },
+  "claims": {
+    "knowledge": true,
+    "agents": true
+  }
+}

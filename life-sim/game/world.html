@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>现实模拟 · 场景与任务</title>
+<link rel="stylesheet" href="./world.css" />
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="dot">8B</span><div><strong>现实模拟</strong><small>走进真实的场景，完成真实的事</small></div></div>
+    <div class="hud">
+      <span id="taskHud">当前任务：无</span>
+      <span id="coinHud">¥0</span>
+      <a href="./index.html">← 旧版</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <canvas id="world" width="1280" height="720"></canvas>
+      <div id="bubble" class="bubble" hidden></div>
+      <div id="modal" class="modal" hidden>
+        <button class="close" id="modalClose" type="button">×</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalBody"></p>
+        <div id="modalInfo"></div>
+        <div class="actions">
+          <button id="modalConfirm" class="primary" type="button">确认</button>
+          <button id="modalCancel" class="ghost" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button id="left" type="button">←</button>
+      <button id="action" class="primary" type="button">进入 / 互动</button>
+      <button id="right" type="button">→</button>
+      <button id="quests" type="button">任务列表</button>
+      <span id="hint">方向键或按钮走动，靠近地点进入，靠近发光点互动</span>
+    </div>
+
+    <div id="questPanel" class="quest-panel" hidden>
+      <h3>任务列表</h3>
+      <div id="questList"></div>
+      <button id="questClose" class="ghost" type="button">关闭</button>
+    </div>
+  </main>
+</div>
+<script type="module" src="./world.js"></script>
+</body>
+</html>

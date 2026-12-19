@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>人生概率 · 春节篇</title>
+<link rel="stylesheet" href="./world.css" />
+<style>
+  :root{--accent:#c8352b;--paper:#fff6ef}
+  .brand .dot{background:#c8352b}
+  .hud span{background:#c8352b}
+  .hud span:nth-child(2){background:#b8862a}
+  .toolbar button.primary{background:#c8352b;border-color:#c8352b}
+  .banner{margin-top:.8rem;background:linear-gradient(90deg,#c8352b,#e05a3a);color:#fff;border-radius:14px;padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .banner strong{font-size:1.1rem}.banner span{font-size:.82rem;opacity:.9}
+  .banner button{background:#fff;color:#c8352b;border:0;border-radius:999px;padding:.45rem .9rem;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="dot">福</span><div><strong>人生概率 · 春节篇</strong><small>真实场景 · 走动 · 拜年 · 收红包</small></div></div>
+    <div class="hud">
+      <span id="taskHud">当前任务：无</span>
+      <span id="coinHud">红包 ¥0</span>
+      <a href="./index.html">← 旧版</a>
+    </div>
+  </header>
+
+  <div class="banner">
+    <div><strong>年关到了，回家吧</strong><br><span>办年货、贴春联、包饺子、拜年收红包、逛庙会、放烟花</span></div>
+    <button id="shareBtn" type="button">分享我的过年足迹</button>
+  </div>
+
+  <main>
+    <div class="stage">
+      <canvas id="world" width="1280" height="720"></canvas>
+      <div id="bubble" class="bubble" hidden></div>
+      <div id="modal" class="modal" hidden>
+        <button class="close" id="modalClose" type="button">×</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalBody"></p>
+        <div id="modalInfo"></div>
+        <div class="actions">
+          <button id="modalConfirm" class="primary" type="button">确认</button>
+          <button id="modalCancel" class="ghost" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button id="left" type="button">←</button>
+      <button id="action" class="primary" type="button">进入 / 互动</button>
+      <button id="right" type="button">→</button>
+      <button id="quests" type="button">过年清单</button>
+      <span id="hint">方向键或按钮走动，靠近地点进入，靠近发光点做事</span>
+    </div>
+
+    <div id="questPanel" class="quest-panel" hidden>
+      <h3>过年清单</h3>
+      <div id="questList"></div>
+      <button id="questClose" class="ghost" type="button">关闭</button>
+    </div>
+  </main>
+</div>
+<canvas id="shareCanvas" width="640" height="800" hidden></canvas>
+<script type="module" src="./cny.js"></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+{
+  "generatedAt": "2026-12-08T12:43:40.888Z",
+  "generator": "scripts/fetch-data.mjs",
+  "sources": {
+    "births": "World Bank SP.DYN.CBRT.IN",
+    "population": "World Bank SP.POP.TOTL",
+    "life": "World Bank SP.DYN.LE00.IN",
+    "gini": "World Bank SI.POV.GINI",
+    "gdp": "World Bank NY.GDP.PCAP.CD"
+  },
+  "methodology": "Birth weights use SP.DYN.CBRT.IN (or SP.POP.TOTL as fallback); other fields use the latest non-null annual value in 2015–2024.",
+  "disclaimer": "Simplified teaching data. No country is ranked as better or worse.",
+  "countries": [
+    {
+      "id": "IN",
+      "zh": "印度",
+      "en": "India",
+      "flag": "🇮🇳",
+      "weight": 17.5,
+      "life": 72.2,
+      "edu": 6.5,
+      "gini": 23,
+      "uhc": 61,
+      "gdp": 2592,
+      "protect": 20,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2023,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "CN",
+      "zh": "中国",
+      "en": "China",
+      "flag": "🇨🇳",
+      "weight": 7.2,
+      "life": 78,
+      "edu": 8.1,
+      "gini": 36,
+      "uhc": 78,
+      "gdp": 13293,
+      "protect": 65,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2022,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "NG",
+      "zh": "尼日利亚",
+      "en": "Nigeria",
+      "flag": "🇳🇬",
+      "weight": 5.71,
+      "life": 54.6,
+      "edu": 6.5,
+      "gini": 33.9,
+      "uhc": 35,
+      "gdp": 1084,
+      "protect": 15,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2022,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "PK",
+      "zh": "巴基斯坦",
+      "en": "Pakistan",
+      "flag": "🇵🇰",
+      "weight": 5.2,
+      "life": 67.8,
+      "edu": 4.3,
+      "gini": 33.5,
+      "uhc": 45,
+      "gdp": 1479,
+      "protect": 12,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2024,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "ID",
+      "zh": "印度尼西亚",
+      "en": "Indonesia",
+      "flag": "🇮🇩",
+      "weight": 3.37,
+      "life": 71.3,
+      "edu": 7.4,
+      "gini": 34.9,
+      "uhc": 68,
+      "gdp": 4925,
+      "protect": 40,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2024,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "ET",
+      "zh": "埃塞俄比亚",
+      "en": "Ethiopia",
+      "flag": "🇪🇹",
+      "weight": 3.14,
+      "life": 67.6,
+      "edu": 3,
+      "gini": 31.1,
+      "uhc": 40,
+      "gdp": 1134,
+      "protect": 15,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2021,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "BD",
+      "zh": "孟加拉国",
+      "en": "Bangladesh",
+      "flag": "🇧🇩",
+      "weight": 2.62,
+      "life": 74.9,
+      "edu": 6.4,
+      "gini": 30.9,
+      "uhc": 55,
+      "gdp": 2593,
+      "protect": 25,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2022,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "CD",
+      "zh": "刚果（金）",
+      "en": "DR Congo",
+      "flag": "🇨🇩",
+      "weight": 3.37,
+      "life": 62.1,
+      "edu": 4,
+      "gini": 44.7,
+      "uhc": 32,
+      "gdp": 693,
+      "protect": 10,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2020,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "BR",
+      "zh": "巴西",
+      "en": "Brazil",
+      "flag": "🇧🇷",
+      "weight": 1.94,
+      "life": 76,
+      "edu": 8,
+      "gini": 50.3,
+      "uhc": 76,
+      "gdp": 10311,
+      "protect": 55,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2024,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "EG",
+      "zh": "埃及",
+      "en": "Egypt",
+      "flag": "🇪🇬",
+      "weight": 1.84,
+      "life": 71.8,
+      "edu": 6.7,
+      "gini": 28.5,
+      "uhc": 62,
+      "gdp": 3338,
+      "protect": 25,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2021,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "MX",
+      "zh": "墨西哥",
+      "en": "Mexico",
+      "flag": "🇲🇽",
+      "weight": 1.53,
+      "life": 75.3,
+      "edu": 8.5,
+      "gini": 42.6,
+      "uhc": 70,
+      "gdp": 13988,
+      "protect": 40,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2024,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "RU",
+      "zh": "俄罗斯",
+      "en": "Russia",
+      "flag": "🇷🇺",
+      "weight": 0.91,
+      "life": 73.4,
+      "edu": 8.8,
+      "gini": 33,
+      "uhc": 78,
+      "gdp": 14962,
+      "protect": 55,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2023,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "TR",
+      "zh": "土耳其",
+      "en": "Türkiye",
+      "flag": "🇹🇷",
+      "weight": 0.71,
+      "life": 77.4,
+      "edu": 8,
+      "gini": 43.7,
+      "uhc": 75,
+      "gdp": 15893,
+      "protect": 45,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2023,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "IR",
+      "zh": "伊朗",
+      "en": "Iran",
+      "flag": "🇮🇷",
+      "weight": 0.87,
+      "life": 77.9,
+      "edu": 8,
+      "gini": 35.9,
+      "uhc": 72,
+      "gdp": 5190,
+      "protect": 35,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2023,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "ZA",
+      "zh": "南非",
+      "en": "South Africa",
+      "flag": "🇿🇦",
+      "weight": 0.89,
+      "life": 66.3,
+      "edu": 7,
+      "gini": 54.1,
+      "uhc": 62,
+      "gdp": 6267,
+      "protect": 30,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2022,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "US",
+      "zh": "美国",
+      "en": "United States",
+      "flag": "🇺🇸",
+      "weight": 2.72,
+      "life": 78.9,
+      "edu": 9.1,
+      "gini": 41.8,
+      "uhc": 88,
+      "gdp": 86170,
+      "protect": 50,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2024,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "JP",
+      "zh": "日本",
+      "en": "Japan",
+      "flag": "🇯🇵",
+      "weight": 0.53,
+      "life": 84,
+      "edu": 9.2,
+      "gini": 32.3,
+      "uhc": 92,
+      "gdp": 33797,
+      "protect": 70,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2020,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "DE",
+      "zh": "德国",
+      "en": "Germany",
+      "flag": "🇩🇪",
+      "weight": 0.51,
+      "life": 80.8,
+      "edu": 9.3,
+      "gini": 33.7,
+      "uhc": 92,
+      "gdp": 56104,
+      "protect": 80,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2022,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "GB",
+      "zh": "英国",
+      "en": "United Kingdom",
+      "flag": "🇬🇧",
+      "weight": 0.52,
+      "life": 81.4,
+      "edu": 9.1,
+      "gini": 32.4,
+      "uhc": 90,
+      "gdp": 53341,
+      "protect": 75,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2021,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "FR",
+      "zh": "法国",
+      "en": "France",
+      "flag": "🇫🇷",
+      "weight": 0.5,
+      "life": 83,
+      "edu": 9,
+      "gini": 31.8,
+      "uhc": 91,
+      "gdp": 46103,
+      "protect": 78,
+      "sourceYear": {
+        "life": 2024,
+        "gini": 2023,
+        "gdp": 2024,
+        "weight": 2024
+      }
+    },
+    {
+      "id": "OT",
+      "zh": "其他地区",
+      "en": "Rest of world",
+      "flag": "🌍",
+      "weight": 38.42,
+      "life": 70,
+      "edu": 6.5,
+      "gini": 40,
+      "uhc": 58,
+      "gdp": 5000,
+      "protect": 30,
+      "sourceYear": {},
+      "note": "synthetic residual bucket, not a country"
+    }
+  ]
+}

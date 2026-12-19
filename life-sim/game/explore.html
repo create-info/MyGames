@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>人生旅行团 · 探索原型</title>
+<link rel="stylesheet" href="./explore.css" />
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="dot">8B</span><div><strong>人生旅行团</strong><small>走进场景里，看看另一种人生</small></div></div>
+    <div class="hud"><span id="stampCount">足迹 0/8</span><a href="./index.html">← 回到人生模拟</a></div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <canvas id="world" width="1280" height="720"></canvas>
+      <div id="bubble" class="bubble" hidden></div>
+      <div id="panel" class="panel" hidden>
+        <button class="close" id="panelClose" type="button">×</button>
+        <h3 id="panelTitle"></h3>
+        <p id="panelBody"></p>
+        <div id="panelFacts"></div>
+        <div class="panel-actions">
+          <button id="panelCollect" class="primary" type="button">留下足迹</button>
+          <button id="panelLeave" class="ghost" type="button">离开</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="left" type="button" aria-label="向左">←</button>
+      <button id="action" class="primary" type="button">进入 / 互动</button>
+      <button id="right" type="button" aria-label="向右">→</button>
+      <div class="hint" id="hint">用 ← → 走动，靠近地点后点「进入 / 互动」。也可以直接点击画面中的地点。</div>
+    </div>
+  </main>
+</div>
+<script type="module" src="./explore.js"></script>
+</body>
+</html>

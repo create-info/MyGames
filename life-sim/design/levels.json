@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "beats": [
+    {
+      "id": "birth",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "newConcepts": ["Birthplace is sampled from real population data, not chosen."],
+      "rules": ["K1"],
+      "goal": "Read the birth card and understand the population weight behind it."
+    },
+    {
+      "id": "school",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "newConcepts": ["Family resources and public schooling shape years of education."],
+      "rules": ["K3", "K7"],
+      "goal": "Make education decisions knowing they shift probabilities, not guarantees."
+    },
+    {
+      "id": "work",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "newConcepts": ["Income is unequal; the median is not the mean."],
+      "rules": ["K3", "K4"],
+      "goal": "Choose a work strategy under uncertain returns."
+    },
+    {
+      "id": "shock",
+      "kind": "climax",
+      "intendedDifficulty": 4,
+      "newConcepts": ["Healthcare access and social insurance change outcomes."],
+      "rules": ["K2", "K5", "K6"],
+      "goal": "Survive a health or income shock and see which rules decided the result."
+    },
+    {
+      "id": "reflect",
+      "kind": "reflect",
+      "intendedDifficulty": 2,
+      "newConcepts": ["Survivorship bias and probability reasoning."],
+      "rules": ["K7", "K8"],
+      "goal": "Read the report, share it, and run a counterfactual in the policy lab."
+    }
+  ],
+  "sessionMinutes": 12
+}

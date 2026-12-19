@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="620" viewBox="0 0 1920 620">
+  <rect width="1920" height="620" fill="#f5efe2"/>
+  <circle cx="1690" cy="120" r="330" fill="#e2643a" opacity="0.10"/>
+  <rect x="0" y="0" width="1920" height="14" fill="#e2643a"/>
+  <text x="96" y="180" font-family="system-ui,sans-serif" font-size="112" font-weight="800" fill="#1d2b36" letter-spacing="-6">LIFE ODDS</text>
+  <text x="100" y="248" font-family="system-ui,sans-serif" font-size="46" font-weight="700" fill="#e2643a">人生概率 · 你不能选择出生在哪里</text>
+  <text x="100" y="310" font-family="system-ui,sans-serif" font-size="28" fill="#6b7c85">五个人同时出生，五种命运。每个选择只改变概率，不保证结果。</text>
+  <g transform="translate(1120,150)">
+    <rect x="0" y="180" width="90" height="230" rx="10" fill="#6b7c85" opacity="0.5"/>
+    <rect x="120" y="90" width="90" height="320" rx="10" fill="#6b7c85" opacity="0.6"/>
+    <rect x="240" y="40" width="90" height="370" rx="10" fill="#e2643a"/>
+    <rect x="360" y="130" width="90" height="280" rx="10" fill="#6b7c85" opacity="0.5"/>
+    <rect x="480" y="220" width="90" height="190" rx="10" fill="#6b7c85" opacity="0.4"/>
+    <text x="16" y="450" font-family="system-ui,sans-serif" font-size="22" fill="#6b7c85">3</text>
+    <text x="136" y="450" font-family="system-ui,sans-serif" font-size="22" fill="#6b7c85">27</text>
+    <text x="262" y="450" font-family="system-ui,sans-serif" font-size="22" fill="#e2643a">76</text>
+    <text x="382" y="450" font-family="system-ui,sans-serif" font-size="22" fill="#6b7c85">52</text>
+    <text x="502" y="450" font-family="system-ui,sans-serif" font-size="22" fill="#6b7c85">41</text>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="26" fill="#1d2b36">
+    <text x="100" y="530">17.5% INDIA</text><text x="400" y="530">7.2% CHINA</text>
+    <text x="700" y="530">80 AGES</text><text x="960" y="530">150 EVENTS</text>
+    <text x="1260" y="530">5 LIVES</text><text x="1520" y="530">1 SEED</text>
+  </g>
+  <text x="100" y="580" font-family="system-ui,sans-serif" font-size="18" fill="#6b7c85">Based on real public statistics · Simplified for play · Not a prediction</text>
+</svg>

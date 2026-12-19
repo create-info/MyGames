@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<rect width="600" height="900" fill="#f5efe2"/><rect width="600" height="16" fill="#e2643a"/>
+<circle cx="470" cy="150" r="200" fill="#e2643a" opacity="0.10"/>
+<text x="44" y="190" font-family="system-ui,sans-serif" font-size="66" font-weight="800" fill="#1d2b36">LIFE</text>
+<text x="44" y="260" font-family="system-ui,sans-serif" font-size="66" font-weight="800" fill="#1d2b36">ODDS</text>
+<text x="46" y="315" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#e2643a">人生概率</text>
+<text x="46" y="370" font-family="system-ui,sans-serif" font-size="20" fill="#6b7c85">你不能选择出生在哪里</text>
+<g transform="translate(70,460)">
+<rect x="0" y="120" width="72" height="230" rx="8" fill="#6b7c85" opacity="0.5"/>
+<rect x="110" y="30" width="72" height="320" rx="8" fill="#e2643a"/>
+<rect x="220" y="170" width="72" height="180" rx="8" fill="#6b7c85" opacity="0.5"/>
+<rect x="330" y="90" width="72" height="260" rx="8" fill="#6b7c85" opacity="0.6"/>
+</g>
+<text x="46" y="800" font-family="system-ui,sans-serif" font-size="22" fill="#1d2b36">150 EVENTS · 80 AGES · 5 LIVES</text>
+<text x="46" y="840" font-family="system-ui,sans-serif" font-size="18" fill="#6b7c85">Real data. Probabilistic choices.</text>
+</svg>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Life Odds / 人生概率</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand" id="brand">
+        <span class="brand-mark">8B</span>
+        <div><strong id="appName">人生概率</strong><small id="tagline">你不能选择出生在哪里，但你可以选择怎么活。</small></div>
+      </div>
+      <nav class="top-actions">
+        <button id="langBtn" class="ghost" type="button">EN</button>
+        <a id="cnyBtn" class="ghost" href="./cny.html" style="text-decoration:none;display:inline-block;color:#c8352b;border-color:#c8352b">春节篇</a>
+        <a id="exploreBtn" class="ghost" href="./explore.html" style="text-decoration:none;display:inline-block">探索世界</a>
+        <button id="recordsBtn" class="ghost" type="button" data-i18n="recordsTitle">最佳记录</button>
+        <button id="flashBtn" class="ghost" type="button" title="减少闪光">闪光</button>
+        <button id="motionBtn" class="ghost" type="button" title="减少动效">动效</button>
+        <button id="sceneBtn" class="ghost" type="button" data-i18n="sceneTitle">场景</button>
+        <button id="codexBtn" class="ghost" type="button" data-i18n="codexTitle">知识图鉴</button>
+        <button id="labBtn" class="ghost" type="button" data-i18n="labTitle">政策实验室</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 开始 -->
+      <section id="screen-start" class="screen active">
+        <div class="start-card">
+          <div class="start-head">
+            <p class="eyebrow">DATA-DRIVEN LIFE SIMULATOR · v0.1</p>
+            <h1 id="heroTitle">人生概率</h1>
+            <p id="heroSub" class="lead"></p>
+          </div>
+          <p id="introBody" class="intro"></p>
+          <div id="legacyChip" class="goal-chip"></div>
+          <div class="start-grid">
+            <div class="field">
+              <label for="seedInput" data-i18n="seedLabel">随机种子</label>
+              <input id="seedInput" type="text" inputmode="numeric" placeholder="留空则随机" />
+              <small class="muted" data-i18n="seedPlaceholder">留空则随机</small>
+              <button id="dailyBtn" class="ghost" type="button" style="margin-top:.4rem" data-i18n="dailySeed">今日命运</button>
+            </div>
+            <div class="field policies">
+              <label data-i18n="policyTitle">制度变量（政策实验室）</label>
+              <p class="muted small" data-i18n="policyDesc">切换后本局概率会改变。</p>
+              <label class="switch"><input type="checkbox" id="pol-healthcare" /><span data-i18n="healthcare">全民医疗</span></label>
+              <label class="switch"><input type="checkbox" id="pol-education" /><span data-i18n="education">义务教育强化</span></label>
+              <label class="switch"><input type="checkbox" id="pol-insurance" /><span data-i18n="insurance">社会保障</span></label>
+            </div>
+          </div>
+          <div class="field" style="margin-top:1rem">
+            <label data-i18n="eraTitle">时代设定</label>
+            <div class="report-actions" style="margin-top:.3rem">
+              <button id="eraPrev" class="ghost" type="button" aria-label="上一个时代">‹</button>
+              <strong id="eraName" style="align-self:center;min-width:16rem;text-align:center"></strong>
+              <button id="eraNext" class="ghost" type="button" aria-label="下一个时代">›</button>
+            </div>
+          </div>
+          <div class="field challenge-field">
+            <label data-i18n="challengeTitle">本局目标</label>
+            <select id="challengeSelect"></select>
+            <small id="bestHint" class="muted small"></small>
+          </div>
+          <button id="startBtn" class="primary big" type="button" data-i18n="startBtn">抽签并开始</button>
+        </div>
+      </section>
+
+      <!-- 游玩 -->
+      <section id="screen-play" class="screen">
+        <div class="play-grid">
+          <aside class="panel player-panel">
+            <div class="panel-head">
+              <span class="pill you" data-i18n="you">你</span>
+              <span id="playerCountry" class="pill">—</span>
+            </div>
+            <div id="birthBanner" class="birth-banner"></div>
+            <div id="goalChip" class="goal-chip"></div>
+            <div class="age-block">
+              <canvas id="playerAvatar" class="avatar" width="56" height="56"></canvas>
+              <span id="playerAge" class="age">0</span><span class="age-unit" data-i18n="age">岁</span>
+              <span id="playerStatus" class="pill alive" data-i18n="alive">在世</span>
+            </div>
+            <div id="playerFamily" class="muted small"></div>
+            <div id="statBars" class="bars"></div>
+            <div class="panel-head log-head"><span data-i18n="logTitle">人生轨迹</span></div>
+            <ol id="lifeLog" class="log"><li class="muted" data-i18n="emptyLog">人生刚刚开始。</li></ol>
+          </aside>
+
+          <section class="panel event-panel">
+            <div class="event-controls">
+              <button id="nextBtn" class="primary" type="button" data-i18n="nextYear">推进一年</button>
+              <button id="autoBtn" class="ghost" type="button" data-i18n="auto">自动推进</button>
+              <button id="speedBtn" class="ghost" type="button">1×</button>
+              <span id="modeHint" class="mode-hint"></span>
+            </div>
+            <div class="panel-head"><strong data-i18n="eventTitle">此刻的选择</strong><span id="eventAge" class="muted"></span></div>
+            <div id="eventCard" class="event-card">
+              <p class="muted" data-i18n="hint">选择后点击确认；选项不会保证结果。</p>
+            </div>
+            <div id="eventOptions" class="options"></div>
+            <div class="controls">
+              <button id="confirmBtn" class="primary" type="button" disabled data-i18n="confirm">做出选择</button>
+            </div>
+          </section>
+
+          <aside class="panel parallel-panel">
+            <div class="live-scene-wrap">
+              <canvas id="liveScene" width="720" height="420" title="点击场景查看详情"></canvas>
+              <span class="live-scene-tag" id="liveSceneTag"></span>
+            </div>
+            <div class="panel-head"><strong data-i18n="parallelTitle">同一时刻出生的另外四个人</strong></div>
+            <p class="muted small" data-i18n="parallelDesc">他们用同样的规则自动生活，作为你的对照。</p>
+            <div id="parallelList" class="parallel-list"></div>
+            <div id="worldSeed" class="seedline muted small"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 报告 -->
+      <section id="screen-report" class="screen">
+        <div class="report-wrap">
+          <div class="report-card">
+            <p class="eyebrow">LIFE REPORT</p>
+            <h2 data-i18n="reportTitle">你的人生报告</h2>
+            <p class="muted" data-i18n="reportSubtitle">这些规则真正决定了结局</p>
+            <div class="report-grid">
+              <div>
+                <div class="big-stat"><span id="reportWellbeing">0</span><small data-i18n="wellbeing">人生评分</small></div>
+                <div class="report-facts" id="reportFacts"></div>
+                <div id="challengeResult" class="challenge-result"></div>
+              </div>
+              <div id="reportBars" class="bars"></div>
+            </div>
+            <h3 data-i18n="knowledgeTitle">复盘：决定你结局的机制</h3>
+            <div id="reportKnowledge" class="knowledge-grid"></div>
+            <div class="report-actions">
+              <button id="shareBtn" class="primary" type="button" data-i18n="shareBtn">生成分享卡片</button>
+              <button id="replayBtn" class="ghost" type="button" data-i18n="replay">用同一种子重开</button>
+              <button id="newLifeBtn" class="ghost" type="button" data-i18n="newLife">重新抽签</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footnote"><span data-i18n="sourceNote">数据为公开统计的简化样本。</span></footer>
+  </div>
+
+  <!-- 最佳记录 -->
+  <div id="modal-records" class="modal" hidden>
+    <div class="modal-box">
+      <button class="close" data-close="modal-records" type="button">×</button>
+      <h2 data-i18n="recordsTitle">最佳记录</h2>
+      <div id="recordsList"></div>
+    </div>
+  </div>
+
+  <!-- 场景 -->
+  <div id="modal-scene" class="modal" hidden>
+    <div class="modal-box wide">
+      <button class="close" data-close="modal-scene" type="button">×</button>
+      <h2 id="sceneName">场景</h2>
+      <canvas id="sceneCanvas" width="900" height="450"></canvas>
+      <div id="scenePanel" class="scene-panel"></div>
+      <p class="muted small" id="sceneHint"></p>
+    </div>
+  </div>
+
+  <!-- 新手引导 -->
+  <div id="modal-tutorial" class="modal" hidden>
+    <div class="modal-box">
+      <button class="close" data-close="modal-tutorial" type="button">×</button>
+      <p class="eyebrow">HOW TO PLAY</p>
+      <h2 id="tutorialTitle">开局之前</h2>
+      <p id="tutorialBody" class="intro"></p>
+      <div class="report-actions">
+        <button id="tutorialSkip" class="ghost" type="button">跳过</button>
+        <button id="tutorialNext" class="primary" type="button">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 政策实验室 -->
+  <div id="modal-lab" class="modal" hidden>
+    <div class="modal-box wide">
+      <button class="close" data-close="modal-lab" type="button">×</button>
+      <h2 data-i18n="labTitle">政策实验室</h2>
+      <p class="muted" data-i18n="labDesc">固定同一批 1,000 个随机种子，只改变一个制度变量。</p>
+      <div class="lab-controls">
+        <label class="switch"><input type="checkbox" id="lab-healthcare" /><span data-i18n="healthcare">全民医疗</span></label>
+        <label class="switch"><input type="checkbox" id="lab-education" /><span data-i18n="education">义务教育强化</span></label>
+        <label class="switch"><input type="checkbox" id="lab-insurance" /><span data-i18n="insurance">社会保障</span></label>
+        <button id="labRunBtn" class="primary" type="button" data-i18n="runBtn">运行 1,000 次对照</button>
+      </div>
+      <div id="labResult" class="lab-result"><p class="muted" data-i18n="noLabYet">先运行一次实验。</p></div>
+    </div>
+  </div>
+
+  <!-- 知识图鉴 -->
+  <div id="modal-codex" class="modal" hidden>
+    <div class="modal-box wide">
+      <button class="close" data-close="modal-codex" type="button">×</button>
+      <h2 data-i18n="codexTitle">知识图鉴</h2>
+      <div id="codexGrid" class="knowledge-grid"></div>
+    </div>
+  </div>
+
+  <!-- 分享卡片 -->
+  <div id="modal-share" class="modal" hidden>
+    <div class="modal-box">
+      <button class="close" data-close="modal-share" type="button">×</button>
+      <canvas id="shareCanvas" width="640" height="800"></canvas>
+      <div class="report-actions" style="justify-content:center">
+        <button id="templateBtn" class="ghost" type="button">分享样式 1/3</button>
+        <button id="downloadBtn" class="primary" type="button" data-i18n="download">下载 PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

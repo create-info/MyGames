@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="215" viewBox="0 0 460 215">
+<rect width="460" height="215" fill="#f5efe2"/><rect width="460" height="8" fill="#e2643a"/>
+<text x="28" y="86" font-family="system-ui,sans-serif" font-size="52" font-weight="800" fill="#1d2b36">LIFE ODDS</text>
+<text x="30" y="124" font-family="system-ui,sans-serif" font-size="24" font-weight="700" fill="#e2643a">人生概率</text>
+<text x="30" y="164" font-family="system-ui,sans-serif" font-size="16" fill="#6b7c85">五个人同时出生，五种命运</text>
+<text x="30" y="192" font-family="system-ui,sans-serif" font-size="14" fill="#6b7c85">150 events · 80 ages · 5 parallel lives</text>
+</svg>

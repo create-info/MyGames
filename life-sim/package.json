@@ -1,0 +1,11 @@
+{
+  "name": "life-odds",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Data-driven life simulation web prototype, built with Game-Anything conventions",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/smoke.mjs"
+  }
+}

@@ -1,0 +1,36 @@
+:root{--paper:#f5efe2;--ink:#1d2b36;--muted:#53646d;--accent:#e2643a;--line:#d9cdb8;--surface:#fffaf0;--good:#3f7d63}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif}
+#app{max-width:1360px;margin:0 auto;padding:1rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 0 1rem;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand .dot{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.brand strong{display:block}.brand small{display:block;color:var(--muted);font-size:.75rem}
+.hud{display:flex;align-items:center;gap:.6rem;font-size:.82rem;flex-wrap:wrap}
+.hud span{background:var(--ink);color:var(--paper);padding:.35rem .75rem;border-radius:999px;font-weight:700}
+.hud span:nth-child(2){background:var(--good)}
+.hud a{color:var(--muted);text-decoration:none}
+.stage{position:relative;margin-top:1rem;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+canvas{display:block;width:100%;height:auto;cursor:pointer}
+.toolbar{display:flex;gap:.5rem;align-items:center;margin-top:1rem;flex-wrap:wrap}
+.toolbar button{min-height:48px;min-width:60px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;cursor:pointer;padding:0 1rem}
+.toolbar button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700;flex:1}
+.toolbar span{flex:1 1 100%;color:var(--muted);font-size:.8rem}
+.bubble{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);background:rgba(29,43,54,.9);color:var(--paper);padding:.5rem .9rem;border-radius:999px;font-size:.82rem;pointer-events:none;max-width:80%;text-align:center}
+.modal{position:absolute;inset:0;background:rgba(245,239,226,.96);display:flex;flex-direction:column;justify-content:center;padding:clamp(1rem,6vw,5rem)}
+.modal h3{font-size:clamp(1.3rem,4vw,2rem);margin:0 0 .4rem}
+.modal p{color:var(--muted);line-height:1.7;max-width:62ch}
+.modal .close{position:absolute;right:1rem;top:1rem;border:0;background:transparent;font-size:1.6rem;cursor:pointer}
+#modalInfo{display:flex;flex-direction:column;gap:.3rem;font-size:.88rem;margin:.4rem 0 1rem}
+#modalInfo div{display:flex;justify-content:space-between;max-width:420px;border-bottom:1px dashed var(--line);padding:.25rem 0}
+#modalInfo b{color:var(--accent)}
+.actions{display:flex;gap:.6rem}
+.actions button{border-radius:10px;padding:.7rem 1.2rem;cursor:pointer}
+.actions .primary{background:var(--ink);color:var(--paper);border:1px solid var(--ink);font-weight:700}
+.actions .ghost{background:transparent;border:1px solid var(--line)}
+.quest-panel{margin-top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1rem}
+.quest-panel h3{margin:0 0 .8rem}
+.quest{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line);padding:.5rem 0;font-size:.88rem}
+.quest.done{color:var(--good)}
+.quest b{color:var(--accent)}
+@media(max-width:680px){.hud small{display:none}.modal{padding:1.2rem}}
