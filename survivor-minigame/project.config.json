@@ -1,12 +1,35 @@
 {
-  "appid": "touristappid",
   "projectname": "survivor-minigame",
   "description": "魔潮幸存者 - 微信小游戏",
   "compileType": "game",
   "setting": {
     "es6": true,
     "minified": false,
-    "postcss": false
+    "postcss": false,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "enhance": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
   },
-  "libVersion": "latest"
+  "appid": "touristappid",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "isGameTourist": true,
+  "editorSetting": {}
 }
