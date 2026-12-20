@@ -1,0 +1,12 @@
+{
+  "appid": "touristappid",
+  "projectname": "survivor-minigame",
+  "description": "魔潮幸存者 - 微信小游戏",
+  "compileType": "game",
+  "setting": {
+    "es6": true,
+    "minified": false,
+    "postcss": false
+  },
+  "libVersion": "latest"
+}
