@@ -1,4 +1,4 @@
-// 魔潮幸存者 · 微信小游戏入口
+// 魔潮突围 · 微信小游戏入口
 console.log('[survivor] boot');
 const { startApp } = require('./js/main.js');
 startApp();
