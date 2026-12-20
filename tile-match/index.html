@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>叠了个叠</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 开始界面 -->
+  <div id="screen-start" class="screen">
+    <div class="logo">
+      <div class="logo-tiles">
+        <span>🐑</span><span>🥕</span><span>🐑</span>
+      </div>
+      <h1>叠了个叠</h1>
+      <p class="tagline">三个一消 · 槽满即输 · 第二关见真章</p>
+    </div>
+    <div class="start-buttons">
+      <button id="btn-start" class="btn btn-primary">开始游戏</button>
+      <button id="btn-daily" class="btn btn-ghost">📅 每日挑战</button>
+    </div>
+    <div id="best-line" class="best-line"></div>
+  </div>
+
+  <!-- 游戏界面 -->
+  <div id="screen-game" class="screen hidden">
+    <header class="hud">
+      <div class="hud-left">
+        <button id="btn-home" class="icon-btn" title="返回主页">🏠</button>
+        <span id="hud-level" class="hud-level">第 1 关</span>
+      </div>
+      <div class="hud-right">
+        <span id="hud-left-count" class="hud-count">剩余 0</span>
+      </div>
+    </header>
+
+    <div id="board-wrap">
+      <div id="board"></div>
+      <div id="fx-layer"></div>
+    </div>
+
+    <div class="tools">
+      <button id="tool-undo" class="tool-btn">
+        <span class="tool-icon">↩️</span><span class="tool-name">撤回</span><span class="tool-count" id="count-undo">3</span>
+      </button>
+      <button id="tool-out" class="tool-btn">
+        <span class="tool-icon">📤</span><span class="tool-name">移出</span><span class="tool-count" id="count-out">1</span>
+      </button>
+      <button id="tool-shuffle" class="tool-btn">
+        <span class="tool-icon">🔀</span><span class="tool-name">洗牌</span><span class="tool-count" id="count-shuffle">1</span>
+      </button>
+    </div>
+
+    <div id="hold" class="hidden">
+      <span class="hold-label">暂存区（点回槽位）</span>
+      <div class="hold-slots">
+        <div class="slot h" data-i="0"></div>
+        <div class="slot h" data-i="1"></div>
+        <div class="slot h" data-i="2"></div>
+      </div>
+    </div>
+
+    <div id="bar">
+      <div class="slot" data-i="0"></div>
+      <div class="slot" data-i="1"></div>
+      <div class="slot" data-i="2"></div>
+      <div class="slot" data-i="3"></div>
+      <div class="slot" data-i="4"></div>
+      <div class="slot" data-i="5"></div>
+      <div class="slot" data-i="6"></div>
+    </div>
+  </div>
+
+  <!-- 结算浮层 -->
+  <div id="overlay" class="overlay hidden">
+    <div class="panel">
+      <div id="overlay-emoji" class="overlay-emoji">🎉</div>
+      <h2 id="overlay-title">过关！</h2>
+      <p id="overlay-desc"></p>
+      <div class="panel-buttons">
+        <button id="btn-overlay-main" class="btn btn-primary">下一关</button>
+        <button id="btn-overlay-sub" class="btn btn-ghost">再玩一次</button>
+      </div>
+      <button id="btn-share" class="btn btn-share hidden">📋 复制战绩</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

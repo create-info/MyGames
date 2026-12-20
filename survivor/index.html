@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>魔潮幸存者</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div id="hud-timer">00:00</div>
+      <div class="hud-stats">
+        <span id="hud-coins">🪙 0</span>
+        <span id="hud-kills">☠️ 0</span>
+        <span id="hud-level">Lv.1</span>
+        <button id="btn-pause" title="暂停 (Esc)">⏸️</button>
+      </div>
+    </div>
+    <div id="exp-bar"><div id="exp-fill"></div></div>
+    <div id="hp-bar"><div id="hp-fill"></div></div>
+  </div>
+
+  <!-- 开始界面 -->
+  <div id="screen-start" class="panel-screen">
+    <h1>魔潮幸存者</h1>
+    <p class="tagline">移动走位，武器自动开火<br>活过 5 分钟，然后挑战无尽魔潮</p>
+    <button id="btn-start" class="btn btn-primary">开始求生</button>
+    <div id="start-stats">
+      <span id="coin-line">🪙 0</span>
+      <span id="best-line"></span>
+    </div>
+    <div id="shop">
+      <div class="shop-title">— 永久强化 —</div>
+      <div id="shop-grid"></div>
+    </div>
+    <p class="hint">WASD / 方向键移动 · 手机直接拖动屏幕</p>
+  </div>
+
+  <!-- 升级 / 宝箱选卡 -->
+  <div id="screen-levelup" class="panel-screen hidden">
+    <h2 id="levelup-title">升级！选一个</h2>
+    <div id="upgrade-cards"></div>
+    <label id="autopick-row" class="autopick-row">
+      <input type="checkbox" id="autopick-check">
+      <span>🤖 之后自动选择，不再打断</span>
+    </label>
+  </div>
+
+  <!-- 暂停 -->
+  <div id="screen-pause" class="panel-screen hidden">
+    <h2>⏸️ 已暂停</h2>
+    <div class="over-buttons">
+      <button id="btn-resume" class="btn btn-primary">▶️ 继续</button>
+      <button id="btn-pause-retry" class="btn btn-ghost">🔄 重新开始</button>
+      <button id="btn-pause-home" class="btn btn-ghost">🏠 回到主页</button>
+    </div>
+  </div>
+
+  <!-- 复活选择 -->
+  <div id="screen-revive" class="panel-screen hidden">
+    <div id="revive-emoji">💀</div>
+    <h2>你倒下了</h2>
+    <p id="revive-desc">魔潮还在涌动……要站起来继续吗？</p>
+    <div class="over-buttons">
+      <button id="btn-revive-ad" class="btn btn-primary">📺 看广告复活（恢复 50% 生命）</button>
+      <button id="btn-revive-giveup" class="btn btn-ghost">接受命运</button>
+    </div>
+  </div>
+
+  <!-- 模拟广告浮层（微信版替换为激励视频） -->
+  <div id="ad-overlay" class="panel-screen hidden">
+    <div class="ad-box">
+      <div class="ad-label">广告</div>
+      <div class="ad-body">📺<br>模拟广告播放中…</div>
+      <div id="ad-countdown">3</div>
+    </div>
+  </div>
+
+  <!-- 结算 -->
+  <div id="screen-over" class="panel-screen hidden">
+    <div id="over-emoji">💀</div>
+    <h2 id="over-title">你倒下了</h2>
+    <p id="over-desc"></p>
+    <div class="over-buttons">
+      <button id="btn-endless" class="btn btn-primary hidden">🌊 继续无尽模式</button>
+      <button id="btn-share" class="btn btn-share">📤 分享战绩</button>
+      <button id="btn-retry" class="btn btn-primary">再来一局</button>
+      <button id="btn-home" class="btn btn-ghost">回到主页</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

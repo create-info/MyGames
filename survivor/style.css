@@ -1,0 +1,116 @@
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: #1a1d2e;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+#app { position: relative; height: 100%; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hidden { display: none !important; }
+
+/* HUD */
+#hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.hud-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+#hud-timer { font-size: 22px; font-weight: 900; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.6); font-variant-numeric: tabular-nums; }
+.hud-stats { display: flex; gap: 12px; font-size: 15px; font-weight: 700; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.6); }
+#exp-bar { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: rgba(0,0,0,.5); }
+#exp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4ade80, #22d3ee); transition: width .15s; }
+#hp-bar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  width: min(60vw, 320px); height: 14px; border-radius: 999px; background: rgba(0,0,0,.5); overflow: hidden;
+  border: 2px solid rgba(255,255,255,.25); }
+#hp-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #f97316); transition: width .2s; }
+
+/* 全屏面板 */
+.panel-screen {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: rgba(10,12,24,.82); backdrop-filter: blur(3px);
+  color: #fff; text-align: center; padding: 20px;
+}
+.panel-screen h1 { font-size: 42px; letter-spacing: 3px; text-shadow: 0 4px 0 rgba(0,0,0,.4); }
+.panel-screen h2 { font-size: 28px; }
+.tagline { font-size: 15px; opacity: .85; line-height: 1.8; }
+.hint { font-size: 12px; opacity: .5; }
+#over-emoji { font-size: 60px; }
+#over-desc { font-size: 14px; opacity: .85; line-height: 1.8; }
+
+.btn { border: none; border-radius: 12px; cursor: pointer; font-size: 17px; font-weight: 700; padding: 13px 34px;
+  transition: transform .08s; }
+.btn:active { transform: scale(.96); }
+.btn-primary { background: #ffb02e; color: #5b3600; box-shadow: 0 4px 0 #d98f12; }
+
+/* 升级卡片 */
+#upgrade-cards { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.card {
+  width: min(28vw, 150px); min-height: 170px; padding: 14px 10px;
+  background: #262b45; border: 2px solid #3d4468; border-radius: 12px;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  transition: transform .12s, border-color .12s;
+}
+.card:hover { transform: translateY(-6px); border-color: #ffb02e; }
+.card-icon { font-size: 40px; }
+.card-name { font-size: 15px; font-weight: 800; color: #ffd98a; }
+.card-desc { font-size: 12px; color: #aab; line-height: 1.5; }
+.card-tag { font-size: 10px; padding: 2px 8px; border-radius: 999px; background: #3d4468; color: #cdd3f5; }
+.card-tag.new { background: #166534; color: #bbf7d0; }
+
+/* ---------- 开始界面扩展 ---------- */
+#start-stats { display: flex; gap: 16px; font-size: 14px; font-weight: 700; }
+#coin-line { color: #ffd98a; }
+#best-line { color: #9fd8ff; }
+#shop { width: min(88vw, 400px); }
+.shop-title { font-size: 13px; opacity: .6; margin-bottom: 8px; }
+#shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.shop-item {
+  background: #262b45; border: 2px solid #3d4468; border-radius: 10px;
+  padding: 8px 10px; cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 8px; color: #fff;
+  transition: border-color .12s;
+}
+.shop-item:hover { border-color: #ffb02e; }
+.shop-item.maxed { opacity: .55; cursor: default; }
+.shop-item.poor { opacity: .55; }
+.shop-icon { font-size: 22px; }
+.shop-info { flex: 1; }
+.shop-name { font-size: 13px; font-weight: 700; }
+.shop-lv { font-size: 11px; color: #ffd98a; letter-spacing: 2px; }
+.shop-cost { font-size: 12px; font-weight: 700; color: #9fd8ff; }
+.btn-ghost { background: rgba(255,255,255,.12); color: #dde; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.over-buttons { display: flex; flex-direction: column; gap: 10px; min-width: 220px; }
+.card.evolve { border-color: #c026d3; background: #2d1f45; }
+.card.evolve:hover { border-color: #f0abfc; }
+.card-tag.evo { background: #7e22ce; color: #f5d0fe; }
+
+/* ---------- 复活 / 广告 ---------- */
+#revive-emoji { font-size: 56px; }
+#revive-desc { font-size: 14px; opacity: .85; }
+.ad-box {
+  width: min(84vw, 320px); background: #0d0f1c; border: 2px solid #3d4468;
+  border-radius: 14px; overflow: hidden; position: relative;
+}
+.ad-label {
+  position: absolute; top: 8px; left: 8px; font-size: 11px;
+  background: rgba(255,255,255,.15); padding: 2px 8px; border-radius: 4px; color: #ccc;
+}
+.ad-body {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  font-size: 32px; color: #889; line-height: 2;
+}
+#ad-countdown {
+  position: absolute; top: 8px; right: 8px;
+  width: 30px; height: 30px; border-radius: 999px;
+  background: #ffb02e; color: #5b3600; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- 自动选择开关 ---------- */
+.autopick-row {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  font-size: 13px; color: #aab; user-select: none;
+}
+.autopick-row input { width: 16px; height: 16px; accent-color: #ffb02e; cursor: pointer; }
+
+/* ---------- 暂停按钮 / 分享 ---------- */
+#btn-pause {
+  border: none; background: rgba(255,255,255,.15); border-radius: 8px;
+  width: 34px; height: 34px; font-size: 15px; cursor: pointer;
+  pointer-events: auto;
+}
+.btn-share { background: #22c55e; color: #fff; box-shadow: 0 4px 0 #15803d; }
