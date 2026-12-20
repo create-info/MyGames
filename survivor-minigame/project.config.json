@@ -1,6 +1,6 @@
 {
   "projectname": "survivor-minigame",
-  "description": "魔潮突围 - 微信小游戏",
+  "description": "魔潮求生 - 微信小游戏",
   "compileType": "game",
   "setting": {
     "es6": true,

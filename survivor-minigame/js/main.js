@@ -1,4 +1,4 @@
-// 魔潮突围 · 微信小游戏主逻辑
+// 魔潮求生 · 微信小游戏主逻辑
 'use strict';
 const { W, H, DPR, ctx, onTouch, storage, tone, sfx, showRewarded, initShare, shareNow } = require('./platform.js');
 const { GAME_TIME, ENEMY_TYPES, BOSS, WEAPONS, PASSIVES, SHOP, META_KEY } = require('./config.js');
@@ -658,7 +658,7 @@ function drawHome() {
   ctx.fillStyle = '#1a1d2e';
   ctx.fillRect(0, 0, W, H);
   ui.text('🧙', W / 2, H * 0.13, 56 * S, '#fff');
-  ui.text('魔潮突围', W / 2, H * 0.13 + 52 * S, 34 * S, '#fff');
+  ui.text('魔潮求生', W / 2, H * 0.13 + 52 * S, 34 * S, '#fff');
   ui.text('移动走位，武器自动开火', W / 2, H * 0.13 + 86 * S, 13 * S, 'rgba(255,255,255,.8)', 'center', false);
   ui.text('活过 5 分钟，然后挑战无尽魔潮', W / 2, H * 0.13 + 106 * S, 13 * S, 'rgba(255,255,255,.8)', 'center', false);
   ui.button(W / 2, H * 0.33, 180 * S, 48 * S, '开始求生', 'primary', () => {
@@ -800,7 +800,7 @@ function drawOver() {
 // ---------- 流程 ----------
 function shareText() {
   const evoCount = G ? Object.keys(G.player.evolved).length : 0;
-  return `我在《魔潮突围》${G && G.endless ? '无尽模式' : ''}存活 ${fmtTime(G ? G.t : 0)}，` +
+  return `我在《魔潮求生》${G && G.endless ? '无尽模式' : ''}存活 ${fmtTime(G ? G.t : 0)}，` +
     `击杀 ${G ? G.kills : 0} 只魔物，升到 Lv.${G ? G.player.level : 1}` +
     (evoCount ? `，完成 ${evoCount} 次武器进化` : '') + '！你能活得更久吗？';
 }

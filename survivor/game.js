@@ -1,4 +1,4 @@
-/* 魔潮突围 —— 幸存者 Like
+/* 魔潮求生 —— 幸存者 Like
  * 纯 Canvas 无依赖。核心循环：走位 → 自动开火 → 升级三选一 → 武器进化 → 无尽魔潮。
  */
 'use strict';
@@ -84,7 +84,7 @@ const AdService = {
 const ShareService = {
   async share(text) {
     if (navigator.share) {
-      try { await navigator.share({ title: '魔潮突围', text }); return true; } catch (e) { return false; }
+      try { await navigator.share({ title: '魔潮求生', text }); return true; } catch (e) { return false; }
     }
     try { await navigator.clipboard.writeText(text); return true; } catch (e) { return false; }
   },
@@ -1003,7 +1003,7 @@ window.addEventListener('keydown', e => {
 // 分享战绩
 document.getElementById('btn-share').onclick = async () => {
   const evoCount = Object.keys(G.player.evolved).length;
-  const text = `我在《魔潮突围》${G.endless ? '无尽模式' : ''}存活 ${fmtTime(G.t)}，` +
+  const text = `我在《魔潮求生》${G.endless ? '无尽模式' : ''}存活 ${fmtTime(G.t)}，` +
     `击杀 ${G.kills} 只魔物，升到 Lv.${G.player.level}` +
     (evoCount ? `，完成 ${evoCount} 次武器进化` : '') + '！你能活得更久吗？';
   const okShare = await ShareService.share(text);
