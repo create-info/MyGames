@@ -66,6 +66,32 @@ const sfx = {
   lose:  () => [400,320,240,160].forEach((f,i)=>tone(f,.2,'sawtooth',.09,i*.14)),
 };
 
+// ---------- 广告服务 ----------
+// 微信小游戏版替换为 wx.createRewardedVideoAd，接口与 survivor 项目一致：
+//   AdService.showRewarded = () => new Promise(res => {
+//     const ad = wx.createRewardedVideoAd({ adUnitId: 'xxx' });
+//     ad.onClose(r => res(!!(r && r.isEnded))); ad.onError(() => res(false));
+//     ad.show().catch(() => ad.load().then(() => ad.show()));
+//   });
+const AdService = {
+  showRewarded() {
+    return new Promise(resolve => {
+      const overlay = document.getElementById('ad-overlay');
+      const cd = document.getElementById('ad-countdown');
+      overlay.classList.remove('hidden');
+      let left = 3;
+      cd.textContent = left;
+      const timer = setInterval(() => {
+        if (--left <= 0) {
+          clearInterval(timer);
+          overlay.classList.add('hidden');
+          resolve(true);
+        } else cd.textContent = left;
+      }, 1000);
+    });
+  },
+};
+
 // ---------- 布局生成 ----------
 // 坐标单位 = 半块。返回 positions: [{x,y,z}]
 function genPositions(cfg, rnd) {
@@ -141,7 +167,7 @@ function newGame(cfg, label, seed) {
     })),
     bar: [],               // tile 引用，按槽位顺序
     held: [],              // 「移出」道具暂存的块，可点回槽位
-    tools: { undo: 3, out: 1, shuffle: 1 },
+    tools: { undo: 3, out: 1, shuffle: 2 },  // 次数用光可看广告补充
     history: [],
     combo: 0, lastPickAt: 0,
     moves: 0, startedAt: Date.now(),
@@ -306,8 +332,23 @@ function checkEnd() {
 }
 
 // ---------- 道具 ----------
+const TOOL_NAMES = { undo: '撤回', out: '移出', shuffle: '洗牌' };
+
+// 次数为 0：看广告补 1 次
+async function rechargeTool(kind) {
+  if (!state || state.over) return;
+  const ok = await AdService.showRewarded();
+  if (ok && state && !state.over) {
+    state.tools[kind]++;
+    sfx.tool();
+    floatText(TOOL_NAMES[kind] + ' +1');
+    updateToolButtons();
+  }
+}
+
 function useUndo() {
-  if (!state || state.over || state.tools.undo <= 0) return;
+  if (!state || state.over) return;
+  if (state.tools.undo <= 0) return rechargeTool('undo');
   const t = state.history.pop();
   if (!t) return;
   state.tools.undo--;
@@ -324,7 +365,9 @@ function useUndo() {
 }
 
 function useOut() {
-  if (!state || state.over || state.tools.out <= 0 || state.bar.length === 0) return;
+  if (!state || state.over) return;
+  if (state.tools.out <= 0) return rechargeTool('out');
+  if (state.bar.length === 0) return;
   if (state.held.length >= 3) return;
   state.tools.out--;
   const moved = state.bar.splice(0, Math.min(3, state.bar.length));
@@ -354,7 +397,8 @@ function returnToBar(t) {
 }
 
 function useShuffle() {
-  if (!state || state.over || state.tools.shuffle <= 0) return;
+  if (!state || state.over) return;
+  if (state.tools.shuffle <= 0) return rechargeTool('shuffle');
   state.tools.shuffle--;
   const rnd = mulberry32(Date.now() % 2147483647);
   const boardTiles = state.tiles.filter(t => !t.removed && !t.inBar);
@@ -373,13 +417,19 @@ function useShuffle() {
 }
 
 function updateToolButtons() {
-  document.getElementById('count-undo').textContent = state.tools.undo;
-  document.getElementById('count-out').textContent = state.tools.out;
-  document.getElementById('count-shuffle').textContent = state.tools.shuffle;
-  document.getElementById('tool-undo').disabled = state.tools.undo <= 0 || state.history.length === 0;
+  const setCount = (id, n) => {
+    const el = document.getElementById(id);
+    el.textContent = n > 0 ? n : '📺';
+    el.classList.toggle('ad', n <= 0);
+  };
+  setCount('count-undo', state.tools.undo);
+  setCount('count-out', state.tools.out);
+  setCount('count-shuffle', state.tools.shuffle);
+  // 次数为 0 不再禁用（点击触发看广告补充）
+  document.getElementById('tool-undo').disabled = state.history.length === 0 && state.tools.undo > 0;
   document.getElementById('tool-out').disabled =
-    state.tools.out <= 0 || state.bar.length === 0 || state.held.length >= 3;
-  document.getElementById('tool-shuffle').disabled = state.tools.shuffle <= 0;
+    (state.tools.out > 0 && state.bar.length === 0) || state.held.length >= 3;
+  document.getElementById('tool-shuffle').disabled = false;
 }
 
 // ---------- 结算 ----------

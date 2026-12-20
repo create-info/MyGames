@@ -183,3 +183,24 @@ h1 { font-size: 44px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.15); letter-
 @keyframes floatUp {
   to { transform: translateY(-46px); opacity: 0; }
 }
+
+/* ---------- 广告补次数 ---------- */
+.ad-box {
+  width: min(84vw, 320px); background: #0d0f1c; border: 2px solid #3d4468;
+  border-radius: 14px; overflow: hidden; position: relative;
+}
+.ad-label {
+  position: absolute; top: 8px; left: 8px; font-size: 11px;
+  background: rgba(255,255,255,.15); padding: 2px 8px; border-radius: 4px; color: #ccc;
+}
+.ad-body {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  font-size: 32px; color: #889; line-height: 2; text-align: center;
+}
+#ad-countdown {
+  position: absolute; top: 8px; right: 8px;
+  width: 30px; height: 30px; border-radius: 999px;
+  background: #ffb02e; color: #5b3600; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+.tool-count.ad { background: #22c55e; }
