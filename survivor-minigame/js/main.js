@@ -641,7 +641,7 @@ function drawHud() {
   ctx.fillStyle = '#22d3ee';
   ctx.fillRect(0, 0, W * Math.min(1, p.exp / p.expNeed), 6);
   ui.text(fmtTime(G.t), 14, 26, 20, '#fff', 'left');
-  ui.text(`🪙${G.coins}  ☠️${G.kills}  Lv.${p.level}`, W - 60, 26, 14, '#fff', 'right');
+  ui.text(`🪙${G.coins}  ⚔️${G.kills}  Lv.${p.level}`, W - 60, 26, 14, '#fff', 'right');
   // 暂停按钮
   ui.button(W - 32, 26, 40, 34, '⏸', 'ghost', () => { G.phase = 'pause'; });
   // 血条
@@ -739,7 +739,7 @@ function drawPause() {
 
 function drawRevive() {
   ui.dim(0.84);
-  ui.text('💀', W / 2, H * 0.32, 52 * S, '#fff');
+  ui.text('😵', W / 2, H * 0.32, 52 * S, '#fff');
   ui.text('你倒下了', W / 2, H * 0.32 + 48 * S, 26 * S, '#fff');
   ui.text('魔潮还在涌动……要站起来继续吗？', W / 2, H * 0.32 + 82 * S, 13 * S, 'rgba(255,255,255,.8)', 'center', false);
   ui.button(W / 2, H * 0.52, 240 * S, 46 * S, '📺 看广告复活（恢复 50% 生命）', 'primary', async () => {
@@ -764,7 +764,7 @@ function drawRevive() {
 function drawOver() {
   ui.dim(0.84);
   const win = G.phase === 'win';
-  ui.text(win ? '🏆' : '💀', W / 2, H * 0.26, 52 * S, '#fff');
+  ui.text(win ? '🏆' : '😵', W / 2, H * 0.26, 52 * S, '#fff');
   ui.text(win ? '你活下来了！' : G.endless ? `无尽模式：撑了 ${fmtTime(G.t)}` : '你倒下了',
     W / 2, H * 0.26 + 48 * S, 26 * S, '#fff');
   const evoCount = Object.keys(G.player.evolved).length;

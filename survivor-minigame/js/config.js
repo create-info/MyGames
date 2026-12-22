@@ -7,7 +7,7 @@ const ENEMY_TYPES = [
   { emoji: '👻', hp: 10,  spd: 55, dmg: 8,  exp: 1, size: 26, at: 0   },
   { emoji: '🦇', hp: 6,   spd: 95, dmg: 6,  exp: 1, size: 24, at: 40  },
   { emoji: '🧟', hp: 32,  spd: 40, dmg: 12, exp: 2, size: 30, at: 80  },
-  { emoji: '💀', hp: 20,  spd: 72, dmg: 10, exp: 2, size: 26, at: 140 },
+  { emoji: '👺', hp: 20,  spd: 72, dmg: 10, exp: 2, size: 26, at: 140 },
   { emoji: '👾', hp: 55,  spd: 62, dmg: 14, exp: 3, size: 30, at: 200 },
 ];
 const BOSS = { emoji: '👹', hp: 1600, spd: 48, dmg: 25, exp: 50, size: 64 };
@@ -41,7 +41,7 @@ const WEAPONS = {
     name: '毒雾瓶', icon: '🧪',
     desc: lv => `每 ${(Math.max(1.5, 3.5 - lv * 0.35)).toFixed(1)} 秒掷出毒瓶，毒潭持续伤害 ${8 + lv * 4}/跳`,
     cd: lv => Math.max(1.5, 3.5 - lv * 0.35),
-    evo: { name: '瘟疫之地', icon: '☠️', need: 'hp', desc: () => '进化！毒潭更大更持久，一次掷出三瓶' },
+    evo: { name: '剧毒之地', icon: '🌫️', need: 'hp', desc: () => '进化！毒潭更大更持久，一次掷出三瓶' },
   },
 };
 

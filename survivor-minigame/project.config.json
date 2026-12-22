@@ -27,7 +27,12 @@
   "appid": "touristappid",
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "review-screenshots"
+      }
+    ],
     "include": []
   },
   "isGameTourist": true,
